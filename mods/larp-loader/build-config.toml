@@ -1,0 +1,17 @@
+# Freestanding Windows DLL: no CRT, own entry point, imports declared as raw-dylib.
+[build]
+target = "x86_64-pc-windows-msvc"
+
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld"
+rustflags = [
+  "-C", "link-arg=/ENTRY:DllMain",
+  "-C", "link-arg=/NODEFAULTLIB",
+  "-C", "link-arg=/DYNAMICBASE",
+  "-C", "link-arg=/EXPORT:XInputGetStateEx=noclip_ord100,@100,NONAME",
+  "-C", "link-arg=/EXPORT:XInputWaitForGuideButton=noclip_ord101,@101,NONAME",
+  "-C", "link-arg=/EXPORT:XInputCancelGuideButtonWait=noclip_ord102,@102,NONAME",
+  "-C", "link-arg=/EXPORT:XInputPowerOffController=noclip_ord103,@103,NONAME",
+  "-C", "link-arg=/EXPORT:XInputGetBaseBusInformation=noclip_ord104,@104,NONAME",
+  "-C", "link-arg=/EXPORT:XInputGetCapabilitiesEx=noclip_ord108,@108,NONAME",
+]

@@ -1,0 +1,11 @@
+# Rust build output
+target/
+# Logs and local settings written by the mod
+*.log
+mods/fpv-drone/settings.toml
+# Built packages
+/release/
+*.zip
+
+# 5-inch model data: not GPL, never committed (see tools/model-patcher/data/README.md)
+tools/model-patcher/data/delta.bin

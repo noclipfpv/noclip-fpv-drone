@@ -1,0 +1,22 @@
+[package]
+name = "noclip-5inch-patcher"
+description = "Noclip FPV Drone Replacement: installs or removes the 5-inch race drone model in GTA VI's levels.rpf (build 1.0.2.1)."
+version = "1.0.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+authors = ["NoclipFPV"]
+publish = false
+
+[[bin]]
+name = "Noclip-5inch-Patcher"
+path = "src/main.rs"
+
+[dependencies]
+sha2 = "0.10"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

@@ -1,0 +1,32 @@
+[package]
+name = "noclip-fpv-drone"
+description = "Noclip FPV Drone for GTA VI (larp): FPV physics (libfpv real Betaflight, or the internal model), controls and cameras, also on the game's own drone (drone races)."
+version = "1.0.1"
+edition = "2021"
+authors = ["NoclipFPV"]
+# The DLL links VIper (GPL-3.0-or-later), so the built mod is distributed under the GPL too.
+license = "GPL-3.0-or-later"
+publish = false
+
+# A mod is its own workspace: it is always built for x86_64-pc-windows-msvc (see .cargo/config.toml).
+[workspace]
+
+[lib]
+name = "noclip_fpv_drone"
+crate-type = ["cdylib"]
+
+[dependencies]
+noclip = { path = "../../crates/noclip" }
+# float math for no_std (VIper's runtime already uses it)
+libm = "0.2"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true
+codegen-units = 1
+debug = false
+strip = true

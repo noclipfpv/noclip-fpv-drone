@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = ["crates/noclip-layout", "crates/noclip-rt", "crates/noclip"]
+# Mods and the loader are cross-built for x86_64-pc-windows-msvc, each in its own folder.
+exclude = ["mods"]
+
+[workspace.package]
+version = "0.2.21"
+edition = "2021"
+license = "GPL-3.0-or-later"

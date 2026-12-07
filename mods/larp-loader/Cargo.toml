@@ -1,0 +1,28 @@
+[package]
+name = "noclip-larp-loader"
+description = "Loads VIper-SDK mods into GTA VI under larp, without VIper's patcher: an xinput1_4.dll proxy for larp.exe that links larp\\mods\\*.dll in memory and hooks Cheat_ProcessPadInput like viper-patch does."
+version = "0.2.4"
+edition = "2021"
+license = "GPL-3.0-or-later"
+authors = ["NoclipFPV"]
+publish = false
+
+[workspace]
+
+[lib]
+name = "xinput1_4"
+crate-type = ["cdylib"]
+
+[dependencies]
+noclip-layout = { path = "../../crates/noclip-layout" }
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true
+codegen-units = 1
+debug = false
+strip = true

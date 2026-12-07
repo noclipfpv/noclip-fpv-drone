@@ -1,0 +1,32 @@
+# Noclip FPV Drone by NoclipFPV: settings file read at game start.
+# Every key is optional: delete a line to get the default back.
+# Settings changed in the in-game menu (Ctrl+F8) are saved in noclip-fpv-drone\settings.toml
+# and win over this file (menu > "Forget in-game changes" to come back to this file).
+# F9 and F10 belong to larp: don't bind them.
+
+[mod]
+physics_engine = "libfpv"   # "libfpv" (real Betaflight) or "internal"
+osd_mode = "betaflight"     # "clean", "game" or "betaflight"
+drone_model = "stock"       # race drone model: "stock" (the game's) or "5inch" (Replacement)
+camera_fov = 75             # vertical field of view (deg)
+sound = true                # libfpv drone sound (motors, beeper)
+
+[keys]
+toggle_drone = "Ctrl+F6"
+pause = "Ctrl+F7"
+menu = "Ctrl+F8"
+repair_drone = "Ctrl+Shift+R"
+game_drone_camera = "Ctrl+Shift+U"
+save_position = "Ctrl+Shift+J"
+teleport_to_position = "Ctrl+Shift+K"
+save_flight = "Ctrl+Shift+L"
+toggle_playback = "Ctrl+F11"
+fpv_replay = "Shift+F11"
+clear_flight = "Ctrl+Shift+F11"
+toggle_gimbal_record = "Ctrl+F12"
+gimbal_mode = "Ctrl+Shift+F6"
+gimbal_recenter = "Ctrl+Shift+F7"
+inspire_mode_t = "Ctrl+1"
+inspire_mode_n = "Ctrl+2"
+inspire_mode_s = "Ctrl+3"
+toggle_inspire = "Ctrl+4"
